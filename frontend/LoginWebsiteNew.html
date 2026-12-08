@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Campus Event Tracker Login</title>  
+        
+        
+         <style>
+            /* the whole page: center everything in the middle of the screen */
+            body {
+                margin: 0;
+                height: 100vh;                 /* full height of the browser window */
+                display: flex;                 /* lets us center things easily */
+                justify-content: center;       /* center left-to-right */
+                align-items: center;           /* center top-to-bottom */
+                background-color: #f0f2f5;     /* light gray background */
+                font-family: Arial, sans-serif;
+            }
+
+            /* The white login box */
+            .login-box {
+                background-color: white;
+                padding: 30px;
+                border-radius: 10px;                         /* rounded corners */
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);  /* soft shadow */
+                width: 300px;
+                text-align: center;
+            }
+
+            /* the heading inside the box */
+            .login-box h2 {
+                margin-top: 0;
+                color: #333;
+            }
+
+            /* both input boxes: full width, stacked, with space between */
+            .login-box input {
+                width: 100%;
+                padding: 10px;
+                margin-bottom: 15px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+                font-size: 15px;
+                box-sizing: border-box;   /* keeps padding inside the width */
+            }
+
+            /* The Submit button */
+            .login-box button {
+                width: 100%;
+                padding: 10px;
+                background-color: #6ab04c;   /* green */
+                color: white;
+                border: none;
+                border-radius: 5px;
+                font-size: 16px;
+                cursor: pointer;             
+            }
+        </style>
+    </head>
+    <body>
+        
+        <!-- Augsburg Logo-->
+        <img src ="images/auggieEagle.jpeg" alt="" class ="side-image">
+        
+        <div class="login-box">
+        
+        <h2> Enter Valid Credentials </h2>
+        
+        <!<!-- this form tag groups the boxes and the button together. Setting the ID allows for it to be used later in the script. -->
+        <form id ="login-form">
+            <!<!-- this is essentially the username box for the users credentials -->
+            <input type ="text" id ="username" placeholder ="username" required> <!<!-- required: cannot be empty -->
+            <input type ="password" id ="password" placeholder ="password" required>
+            <button type="submit">Submit</button> <!<!-- submits the form -->
+        </form>
+        
+        </div>
+        
+        <!-- Augsburg Logo-->
+        <img src ="images/auggieEagle.jpeg" alt="" class ="side-image">
+        
+        
+        
+        <script>
+            // finds the form by its id -> runs the function
+            document.getElementById("login-form").addEventListener("submit", function (event){
+                event.preventDefault();
+                window.location.href = "/";
+            });
+        </script>
+    </body>
+</html>
