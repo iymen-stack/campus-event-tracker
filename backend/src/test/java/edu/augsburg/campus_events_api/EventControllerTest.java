@@ -16,6 +16,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -94,6 +95,24 @@ class EventControllerTest {
                 .andExpect(status().isBadRequest());
 
         verifyNoInsert();
+    }
+
+    @Test
+    void deleteExistingEventReturnsNoContent() throws Exception {
+        when(jdbcTemplate.update(anyString(), eq(8))).thenReturn(1);
+
+        mockMvc.perform(delete("/api/events/8"))
+                .andExpect(status().isNoContent());
+
+        verify(jdbcTemplate).update(anyString(), eq(8));
+    }
+
+    @Test
+    void deleteMissingEventReturnsNotFound() throws Exception {
+        when(jdbcTemplate.update(anyString(), eq(999))).thenReturn(0);
+
+        mockMvc.perform(delete("/api/events/999"))
+                .andExpect(status().isNotFound());
     }
 
     @Test

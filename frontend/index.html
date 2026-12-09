@@ -64,7 +64,14 @@
 
                     <label class="form-field">
                         Category
-                        <input id="event-category" name="category" type="text" maxlength="50" placeholder="e.g. Student Activities">
+                        <select id="event-category" name="category">
+                            <option value="">Select a category</option>
+                            <option value="Academic">Academic</option>
+                            <option value="Arts">Arts</option>
+                            <option value="Athletics">Athletics</option>
+                            <option value="Community">Community</option>
+                            <option value="Student Activities">Student Activities</option>
+                        </select>
                     </label>
 
                     <label class="form-field">
@@ -86,7 +93,10 @@
 
                     <div class="form-actions form-field-wide">
                         <p id="create-event-status" class="create-event-status" role="status" aria-live="polite"></p>
-                        <button id="create-event-submit" type="submit">Create event</button>
+                        <button id="create-event-submit" type="submit">
+                            <span>Create event</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
                     </div>
                 </form>
             </div>
@@ -276,8 +286,39 @@
             const location = document.createElement("p");
             location.textContent = event.location_name || "Location unavailable";
 
+            if (event.event_id) {
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.className = "delete-event-button";
+                deleteButton.textContent = "Delete";
+                deleteButton.setAttribute("aria-label", `Delete ${event.title || "event"}`);
+                deleteButton.addEventListener("click", () => deleteEvent(event));
+                card.append(title, dateTime, location, deleteButton);
+                return card;
+            }
+
             card.append(title, dateTime, location);
             return card;
+        }
+
+        async function deleteEvent(event) {
+            if (!window.confirm(`Delete "${event.title || "this event"}"?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/events/${event.event_id}`, { method: "DELETE" });
+                if (response.ok) {
+                    await loadEvents();
+                    setCreateStatus("Event deleted successfully.", "success");
+                    return;
+                }
+
+                setCreateStatus("The event could not be deleted.", "error");
+            } catch (error) {
+                console.error("Unable to delete event:", error);
+                setCreateStatus("Unable to delete event because the server could not be reached.", "error");
+            }
         }
 
         function setCreateStatus(message, type = "") {
@@ -331,6 +372,16 @@
             const hours = String(now.getHours()).padStart(2, "0");
             const minutes = String(now.getMinutes()).padStart(2, "0");
             eventStart.min = `${year}-${month}-${day}T${hours}:${minutes}`;
+
+            if (!eventStart.value) {
+                const defaultStart = new Date(now);
+                defaultStart.setMinutes(Math.ceil(defaultStart.getMinutes() / 30) * 30, 0, 0);
+                const defaultEnd = new Date(defaultStart);
+                defaultEnd.setHours(defaultEnd.getHours() + 1);
+                eventStart.value = `${defaultStart.getFullYear()}-${String(defaultStart.getMonth() + 1).padStart(2, "0")}-${String(defaultStart.getDate()).padStart(2, "0")}T${String(defaultStart.getHours()).padStart(2, "0")}:${String(defaultStart.getMinutes()).padStart(2, "0")}`;
+                eventEnd.value = `${defaultEnd.getFullYear()}-${String(defaultEnd.getMonth() + 1).padStart(2, "0")}-${String(defaultEnd.getDate()).padStart(2, "0")}T${String(defaultEnd.getHours()).padStart(2, "0")}:${String(defaultEnd.getMinutes()).padStart(2, "0")}`;
+                eventEnd.min = eventStart.value;
+            }
         }
 
         eventStart.addEventListener("change", () => {

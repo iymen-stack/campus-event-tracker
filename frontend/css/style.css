@@ -314,6 +314,31 @@ main {
     box-shadow: 0 4px 14px rgb(41 24 34 / 4%);
 }
 
+.event-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.delete-event-button {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 8px 12px;
+    border: 1px solid #c9aeb9;
+    border-radius: 6px;
+    background: #fff;
+    color: #7a183e;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.delete-event-button:hover {
+    border-color: #660033;
+    background: #660033;
+    color: #fff;
+}
+
 .event-card h3 {
     margin: 0 0 14px;
     color: #660033;
@@ -349,7 +374,9 @@ main {
     padding: 42px;
     border: 1px solid #e9dfe5;
     border-radius: 14px;
-    background: linear-gradient(135deg, #fff 0%, #faf6f8 100%);
+    background:
+        radial-gradient(circle at 92% 12%, rgb(102 0 51 / 6%) 0 74px, transparent 75px),
+        linear-gradient(135deg, #fff 0%, #faf6f8 100%);
     box-shadow: 0 12px 34px rgb(91 40 67 / 7%);
 }
 
@@ -436,10 +463,16 @@ main {
     cursor: pointer;
     font: inherit;
     font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transition: background-color 150ms ease, transform 150ms ease;
 }
 
 .form-actions button:hover {
     background: #4d0026;
+    transform: translateY(-1px);
 }
 
 .form-actions button:disabled {
