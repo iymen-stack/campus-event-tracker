@@ -13,7 +13,7 @@ A CSC443 Software Engineering team project at Augsburg University. The applicati
 - Run the application and MySQL together using Docker Compose.
 - Login UI prototype (not functional authentication or authorization).
 
-These features are implemented in the source on `main`; this description does not imply production deployment or complete end-to-end runtime verification.
+The final event-management features and updated login navigation are included in the submitted version. The December 15, 2026 browser walkthrough verified event creation, search, deletion, and login navigation in an isolated H2 database. This is a local academic project, not a production deployment.
 
 ## Architecture
 
@@ -110,7 +110,7 @@ From the `backend/` directory with JDK 21 or a compatible JDK:
 
 On macOS/Linux use `./mvnw test`.
 
-The test suite includes controller tests for event creation, validation, unknown locations, deletion, and location listing, plus application-context and H2 seed integration tests. The seed integration test asserts that the events API returns 100 events from the bundled H2 dataset. Mocked controller tests and H2 integration tests are not substitutes for testing real MySQL persistence and complete browser workflows.
+The test suite includes controller tests for event creation, validation, unknown locations, deletion, and location listing, plus application-context, H2 seed, and event lifecycle integration tests. The lifecycle tests exercise creation, retrieval, deletion, and invalid requests through MockMvc with a real in-memory H2 database. On December 15, 2026, all 16 automated tests passed (zero failures, errors, or skipped tests). The seed integration test asserts that the events API returns 100 events from the bundled H2 dataset. The December 15 browser walkthrough began with 100 events and 20 locations, created a temporary event, found it by name, deleted it, and confirmed the event count returned to 100. It also verified navigation to the updated login interface. H2 results do not independently verify the final MySQL deployment.
 
 ## Repository layout
 
@@ -131,6 +131,6 @@ Native Spring Boot configuration defaults to an in-memory H2 database. The optio
 
 This is a university team project, not a production service. Login screens are UI prototypes; neither real credential verification nor access control is implemented. Create and delete endpoints are not protected by authentication. Do not deploy this application publicly or enter real credentials into the prototype.
 
-The Windows Docker setup previously returned HTTP 200 for the homepage and events API (November 16, 2026). The current feature set is documented from the committed source; a fresh end-to-end runtime check of the current main branch and a fresh macOS setup have not been established by this documentation update.
+The Windows Docker setup previously returned HTTP 200 for the homepage and events API (November 16, 2026). The December 15 browser walkthrough used the final testing branch before it was merged into main, with an isolated H2 database. A fresh final MySQL deployment and macOS installation have not been independently verified.
 
 For additional Docker internals and troubleshooting, see [Docker development notes](docs/docker-local-development.md). Those notes retain historical verification and branch information; the setup instructions above reflect the current main branch.
